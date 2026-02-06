@@ -4,18 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Planner Geração Tech 3.0</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --primary: #1f6e9f;
-        --success: #093f1d;
+        --primary: #124b6f;
+        --success: #062d14;
+        --danger: #680e0e;
+        --edit: #475569;
         --bg: #f8fafc;
         --card: #ffffff;
         --text: #0f172a;
-        --warning-bg: #fff7ed;
+        --warning-bg: #eff0f2;
         --warning-border: #889fc7;
         --warning-text: #123870;
       }
@@ -30,10 +29,7 @@
         line-height: 1.6;
       }
 
-      .container {
-        max-width: 650px;
-        width: 100%;
-      }
+      .container { max-width: 650px; width: 100%; }
 
       header {
         text-align: center;
@@ -46,12 +42,7 @@
         border-bottom: 1px solid #e2e8f0;
       }
 
-      h1 {
-        margin: 0;
-        color: var(--primary);
-        font-weight: 800;
-        letter-spacing: -0.02em;
-      }
+      h1 { margin: 0; color: var(--primary); font-weight: 800; letter-spacing: -0.02em; }
 
       .progress-container {
         background: #e2e8f0;
@@ -64,7 +55,7 @@
         background: var(--success);
         width: 0%;
         height: 100%;
-        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: width 0.5s ease;
       }
 
       .module-title {
@@ -75,7 +66,6 @@
         margin: 30px 0 15px 0;
         font-size: 0.9rem;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
         color: #475569;
       }
 
@@ -86,23 +76,16 @@
         border-radius: 16px;
         margin-bottom: 14px;
         transition: all 0.3s ease;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
       }
       .class-item.completed {
         border-color: var(--success);
         background: #f0fdf4;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
       }
 
-      .main-row {
-        display: flex;
-        align-items: flex-start;
-        cursor: pointer;
-      }
+      .main-row { display: flex; align-items: flex-start; cursor: pointer; }
 
       .checkbox {
-        width: 28px;
-        height: 28px;
+        width: 28px; height: 28px;
         border: 2px solid #cbd5e1;
         border-radius: 8px;
         margin-right: 18px;
@@ -110,106 +93,64 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: bold;
         color: white;
         transition: 0.2s;
         margin-top: 2px;
       }
-      .completed .checkbox {
-        background: var(--success);
-        border-color: var(--success);
-      }
-      .completed .checkbox::after {
-        content: "✓";
-        font-size: 1.1rem;
-      }
+      .completed .checkbox { background: var(--success); border-color: var(--success); }
+      .completed .checkbox::after { content: "✓"; font-size: 1.1rem; font-weight: bold; }
 
-      .info {
-        flex-grow: 1;
-      }
+      .info { flex-grow: 1; }
       .date {
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--primary);
-        background: #e0f2fe;
-        padding: 2px 8px;
-        border-radius: 6px;
-        display: inline-block;
-        margin-bottom: 4px;
+        font-size: 0.8rem; font-weight: 700; color: var(--primary);
+        background: #e0f2fe; padding: 2px 8px; border-radius: 6px;
+        display: inline-block; margin-bottom: 4px;
       }
-      .title {
-        display: block;
-        font-weight: 700;
-        font-size: 1.05rem;
-        color: #1e293b;
+      .title { display: block; font-weight: 700; font-size: 1.05rem; color: #1e293b; }
+      .full-desc { display: block; font-size: 0.88rem; color: #64748b; margin-top: 6px; }
+
+      .notes-area { margin-top: 15px; padding-top: 15px; border-top: 1px solid #f1f5f9; }
+      textarea {
+        width: 100%; border: 1px solid #e2e8f0; border-radius: 10px;
+        padding: 12px; font-family: inherit; font-size: 0.9rem;
+        resize: vertical; box-sizing: border-box; background: #f8fafc;
       }
-      .full-desc {
-        display: block;
-        font-size: 0.88rem;
-        color: #64748b;
-        margin-top: 6px;
-        font-weight: 500;
+      
+      .actions-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+      .btn {
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
       }
 
-      .notes-area {
-        margin-top: 15px;
-        padding-top: 15px;
-        border-top: 1px solid #f1f5f9;
-      }
-      textarea {
-        width: 100%;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 12px;
-        font-family: inherit;
-        font-size: 0.9rem;
-        resize: vertical;
-        box-sizing: border-box;
-        background: #f8fafc;
-        transition: border-color 0.2s;
-      }
-      textarea:focus {
-        outline: none;
-        border-color: var(--primary);
-        background: #ffffff;
-      }
+      .btn-save { background: var(--primary); color: white; }
+      .btn-edit { background: var(--edit); color: white; }
+      .btn-delete { background: var(--danger); color: white; }
+      
+      .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+      .btn:active { transform: translateY(0); }
 
       .recesso {
-        background: #a2b5d2;
-        text-align: center;
-        padding: 12px;
-        border-radius: 10px;
-        color: #10163f;
-        font-weight: 700;
-        margin: 15px 0;
-        font-size: 0.9rem;
+        background: #a2b5d2; text-align: center;
+        padding: 12px; border-radius: 10px; color: #10163f;
+        font-weight: 700; margin: 15px 0; font-size: 0.9rem;
       }
 
-      /* Estilização dos Avisos */
       .footer-warnings {
-        margin-top: 40px;
-        padding: 20px;
-        background: #eff0f2;
+        margin-top: 40px; padding: 20px;
+        background: var(--warning-bg);
         border: 1px solid var(--warning-border);
         border-radius: 16px;
       }
-      .footer-warnings h3 {
-        margin-top: 0;
-        font-size: 1rem;
-        color: var(--warning-text);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .warning-item {
-        font-size: 0.85rem;
-        color: #1c3772;
-        margin-bottom: 10px;
-        line-height: 1.4;
-      }
-      .warning-item b {
-        color: var(--warning-text);
-      }
+      .warning-item { font-size: 0.85rem; color: #1c3772; margin-bottom: 10px; line-height: 1.4; }
     </style>
   </head>
   <body>
@@ -217,223 +158,120 @@
       <header>
         <h1>Geração Tech 3.0</h1>
         <div class="progress-container"><div id="progress-bar"></div></div>
-        <p
-          id="stats"
-          style="font-size: 0.85rem; font-weight: 700; color: #475569"
-        ></p>
+        <p id="stats" style="font-size: 0.85rem; font-weight: 700; color: #475569"></p>
       </header>
 
       <div id="schedule"></div>
 
       <footer class="footer-warnings">
-        <h3>⚠️ Avisos Importantes:</h3>
-        <div class="warning-item">
-          <b>Troca de dispositivo:</b> Se você marcar as aulas no computador e
-          abrir no celular, as marcações não aparecerão lá. O dado fica salvo
-          apenas no navegador que você usou.
-        </div>
-        <div class="warning-item" style="margin-bottom: 0">
-          <b>Limpeza de cache:</b> Se você formatar o PC ou limpar todos os
-          dados de navegação (cookies/cache), suas anotações e o progresso serão
-          apagados.
-        </div>
+        <h3 style="margin-top:0; font-size: 1rem; color: var(--warning-text)">⚠️ Avisos Importantes:</h3>
+        <div class="warning-item"><b>Troca de dispositivo:</b> O dado fica salvo apenas no navegador que você usou.</div>
+        <div class="warning-item" style="margin-bottom: 0"><b>Limpeza de cache:</b> Se limpar os dados do navegador, o progresso será apagado.</div>
       </footer>
     </div>
 
     <script>
       const scheduleData = [
         { type: "module", title: "Módulo 01: Fundamentos (Fevereiro)" },
-        {
-          id: "0502",
-          date: "05/02 (Qui)",
-          title: "Introdução ao Desenvolvimento Web",
-          desc: "Conceitos básicos e infraestrutura da rede.",
-        },
-        {
-          id: "0602",
-          date: "06/02 (Sex)",
-          title: "Estrutura HTML5",
-          desc: "Explicação linha a linha das tags de texto e outros conceitos HTML.",
-        },
-        {
-          id: "1102",
-          date: "11/02 (Qua)",
-          title: "Mídias e Links",
-          desc: "Inserindo fotos, áudio e outros links no código.",
-        },
-        {
-          id: "1202",
-          date: "12/02 (Qui)",
-          title: "Listas e Organização",
-          desc: "Organizando habilidades e projetos futuros.",
-        },
-        {
-          id: "1302",
-          date: "13/02 (Sex)",
-          title: "CSS Básico",
-          desc: 'Cores, fontes e o conceito de "estilizar o esqueleto".',
-        },
+        { id: "0502", date: "05/02 (Qui)", title: "Introdução ao Desenvolvimento Web", desc: "Conceitos básicos e infraestrutura da rede." },
+        { id: "0602", date: "06/02 (Sex)", title: "Estrutura HTML5", desc: "Explicação linha a linha das tags de texto e biografia no portfólio." },
+        { id: "1102", date: "11/02 (Qua)", title: "Mídias e Links", desc: "Inserindo fotos e conectando redes sociais." },
+        { id: "1202", date: "12/02 (Qui)", title: "Listas e Organização", desc: "Organizando habilidades e projetos futuros." },
+        { id: "1302", date: "13/02 (Sex)", title: "CSS Básico", desc: 'Cores, fontes e o conceito de "estilizar o esqueleto".' },
         { type: "recesso", title: "18/02 a 20/02: Recesso de Carnaval 🎭" },
-        {
-          id: "2502",
-          date: "25/02 (Qua)",
-          title: "Box Model",
-          desc: "Entendendo margens e preenchimentos.",
-        },
-        {
-          id: "2602",
-          date: "26/02 (Qui)",
-          title: "Bibliotecas e Bootstrap",
-          desc: "Introdução à facilidade dos componentes prontos.",
-        },
-        {
-          id: "2702",
-          date: "27/02 (Sex)",
-          title: "Git e GitHub",
-          desc: "Salvando o progresso e enviando o portfólio para a nuvem.",
-        },
-
+        { id: "2502", date: "25/02 (Qua)", title: "Box Model", desc: "Entendendo margens e preenchimentos." },
+        { id: "2602", date: "26/02 (Qui)", title: "Bibliotecas e Bootstrap", desc: "Introdução à facilidade dos componentes prontos." },
+        { id: "2702", date: "27/02 (Sex)", title: "Git e GitHub", desc: "Salvando o progresso e enviando para a nuvem." },
         { type: "module", title: "Módulo 02: Front-End em JavaScript (Março)" },
-        {
-          id: "0403",
-          date: "04/03 (Qua)",
-          title: "Lógica de Programação com JS",
-          desc: "Variáveis, tipos de dados e alertas simples.",
-        },
-        {
-          id: "0503",
-          date: "05/03 (Qui)",
-          title: "Manipulando o HTML com JS",
-          desc: "Fazendo o site interagir com cliques do usuário.",
-        },
-        {
-          id: "0603",
-          date: "06/03 (Sex)",
-          title: "Introdução ao ReactJS",
-          desc: "O que são componentes e por que facilitam a vida.",
-        },
-
+        { id: "0403", date: "04/03 (Qua)", title: "Lógica de Programação com JS", desc: "Variáveis, tipos de dados e alertas simples." },
+        { id: "0503", date: "05/03 (Qui)", title: "Manipulando o HTML com JS", desc: "Fazendo o site interagir com cliques do usuário." },
+        { id: "0603", date: "06/03 (Sex)", title: "Introdução ao ReactJS", desc: "O que são componentes e por que facilitam a vida." },
         { type: "module", title: "Módulo 03: Desenvolvimento Back-End" },
-        {
-          id: "1103",
-          date: "11/03 (Qua)",
-          title: "Introdução ao Node.js e Express.js",
-          desc: 'Criando o primeiro servidor que responde "Olá Mundo".',
-        },
-        {
-          id: "1203",
-          date: "12/03 (Qui)",
-          title: "Banco de Dados",
-          desc: "Onde as informações do site ficam guardadas.",
-        },
-        {
-          id: "1303",
-          date: "13/03 (Sex)",
-          title: "Conectando Tudo",
-          desc: "Como o site (Front) conversa com o servidor (Back).",
-        },
-
+        { id: "1103", date: "11/03 (Qua)", title: "Introdução ao Node.js e Express.js", desc: "Criando o primeiro servidor." },
+        { id: "1203", date: "12/03 (Qui)", title: "Banco de Dados", desc: "Onde as informações do site ficam guardadas." },
+        { id: "1303", date: "13/03 (Sex)", title: "Conectando Tudo", desc: "Como o site conversa com o servidor." },
         { type: "module", title: "Módulo 04: Projetos Finais" },
-        {
-          id: "1803",
-          date: "18/03 (Qua)",
-          title: "Projeto Final Front-End (Parte 1)",
-          desc: "Construção da interface principal do projeto do curso.",
-        },
-        {
-          id: "1903",
-          date: "19/03 (Qui)",
-          title: "Projeto Final Front-End (Parte 2)",
-          desc: "Finalização das interatividades e estilo responsivo.",
-        },
-        {
-          id: "2003",
-          date: "20/03 (Sex)",
-          title: "Testes Automatizados (Cypress)",
-          desc: "Verificando se o projeto de Front-end funciona sem erros.",
-        },
-        {
-          id: "2503",
-          date: "25/03 (Qua)",
-          title: "Projeto Final Back-End (Parte 1)",
-          desc: "Criação das rotas e lógica do servidor para o projeto final.",
-        },
-        {
-          id: "2603",
-          date: "26/03 (Qui)",
-          title: "Projeto Final Back-End (Parte 2)",
-          desc: "Integração com o banco de dados e finalização da API.",
-        },
-        {
-          id: "2703",
-          date: "27/03 (Sex)",
-          title: "Encerramento e Deploy Final",
-          desc: "Colocando os projetos no ar e revisão final.",
-        },
+        { id: "1803", date: "18/03 (Qua)", title: "Projeto Final Front-End (Parte 1)", desc: "Construção da interface principal." },
+        { id: "1903", date: "19/03 (Qui)", title: "Projeto Final Front-End (Parte 2)", desc: "Finalização das interatividades." },
+        { id: "2003", date: "20/03 (Sex)", title: "Testes Automatizados (Cypress)", desc: "Verificando se o projeto funciona sem erros." },
+        { id: "2503", date: "25/03 (Qua)", title: "Projeto Final Back-End (Parte 1)", desc: "Criação das rotas e lógica do servidor." },
+        { id: "2603", date: "26/03 (Qui)", title: "Projeto Final Back-End (Parte 2)", desc: "Integração com o banco de dados." },
+        { id: "2703", date: "27/03 (Sex)", title: "Encerramento e Deploy Final", desc: "Colocando os projetos no ar." },
       ];
 
-      let userData = JSON.parse(localStorage.getItem("gt3_data")) || {
-        completed: [],
-        notes: {},
-      };
+      let userData = JSON.parse(localStorage.getItem("gt3_data")) || { completed: [], notes: {} };
 
       function render() {
         const container = document.getElementById("schedule");
         container.innerHTML = "";
-
         let totalTasks = 0;
+
         scheduleData.forEach((item) => {
           if (item.id) totalTasks++;
-
           if (item.type === "module") {
             container.innerHTML += `<div class="module-title">${item.title}</div>`;
           } else if (item.type === "recesso") {
             container.innerHTML += `<div class="recesso">${item.title}</div>`;
           } else {
             const isDone = userData.completed.includes(item.id);
-            const noteValue = userData.notes[item.id] || "";
-
             const card = document.createElement("div");
             card.className = `class-item ${isDone ? "completed" : ""}`;
             card.innerHTML = `
-                    <div class="main-row" onclick="toggleTask('${item.id}')">
-                        <div class="checkbox"></div>
-                        <div class="info">
-                            <span class="date">${item.date}</span>
-                            <span class="title">${item.title}</span>
-                            <span class="full-desc">${item.desc}</span>
-                        </div>
+                <div class="main-row" onclick="toggleTask('${item.id}')">
+                    <div class="checkbox"></div>
+                    <div class="info">
+                        <span class="date">${item.date}</span>
+                        <span class="title">${item.title}</span>
+                        <span class="full-desc">${item.desc}</span>
                     </div>
-                    <div class="notes-area">
-                        <textarea placeholder="Minhas anotações desta aula..." oninput="saveNote('${item.id}', this.value)">${noteValue}</textarea>
+                </div>
+                <div class="notes-area">
+                    <textarea id="note-${item.id}" placeholder="Minhas anotações...">${userData.notes[item.id] || ""}</textarea>
+                    <div class="actions-btns">
+                        <button class="btn btn-save" onclick="saveNote('${item.id}')">Salvar</button>
+                        <button class="btn btn-edit" onclick="editNote('${item.id}')">Editar</button>
+                        <button class="btn btn-delete" onclick="deleteNote('${item.id}')">Excluir</button>
                     </div>
-                `;
+                </div>
+            `;
             container.appendChild(card);
           }
         });
 
-        const percent =
-          Math.round((userData.completed.length / totalTasks) * 100) || 0;
+        const percent = Math.round((userData.completed.length / totalTasks) * 100) || 0;
         document.getElementById("progress-bar").style.width = percent + "%";
-        document.getElementById("stats").innerText =
-          `${userData.completed.length} de ${totalTasks} aulas marcadas (${percent}%)`;
+        document.getElementById("stats").innerText = `${userData.completed.length} de ${totalTasks} aulas marcadas (${percent}%)`;
       }
 
       window.toggleTask = (id) => {
         const index = userData.completed.indexOf(id);
         if (index > -1) userData.completed.splice(index, 1);
         else userData.completed.push(id);
-        save();
-      };
-
-      window.saveNote = (id, val) => {
-        userData.notes[id] = val;
-        save();
-      };
-
-      function save() {
-        localStorage.setItem("gt3_data", JSON.stringify(userData));
+        updateStorage();
         render();
+      };
+
+      window.saveNote = (id) => {
+        const val = document.getElementById(`note-${id}`).value;
+        userData.notes[id] = val;
+        updateStorage();
+        alert("Anotação salva! 💾");
+      };
+
+      window.editNote = (id) => {
+        document.getElementById(`note-${id}`).focus();
+      };
+
+      window.deleteNote = (id) => {
+        if(confirm("Deseja realmente excluir esta anotação?")) {
+            document.getElementById(`note-${id}`).value = "";
+            delete userData.notes[id];
+            updateStorage();
+        }
+      };
+
+      function updateStorage() {
+        localStorage.setItem("gt3_data", JSON.stringify(userData));
       }
 
       render();
